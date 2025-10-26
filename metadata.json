@@ -1,0 +1,5 @@
+{
+  "name": "Language Model Middleware Playground",
+  "description": "An interactive application to demonstrate and experiment with language model middleware concepts like logging, caching, RAG, and guardrails using the Gemini API.",
+  "requestFramePermissions": []
+}

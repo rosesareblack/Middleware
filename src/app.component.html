@@ -1,0 +1,143 @@
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-200 font-sans p-4 sm:p-6 lg:p-8">
+  <div class="max-w-7xl mx-auto">
+    <header class="text-center mb-8">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-800 tracking-tight">
+        Language Model Middleware
+      </h1>
+      <p class="mt-2 text-lg text-slate-600 max-w-3xl mx-auto">
+        An interactive playground to see how middleware can enhance AI model interactions.
+      </p>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Left Column: Inputs & Controls -->
+      <div class="flex flex-col gap-8">
+        <!-- Prompt Input -->
+        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-slate-200">
+          <label for="prompt" class="block text-lg font-semibold text-slate-700 mb-3">Your Prompt</label>
+          <textarea
+            id="prompt"
+            rows="5"
+            [value]="prompt()"
+            (input)="prompt.set($any($event.target).value)"
+            placeholder="e.g., Explain what Language Model Middleware is."
+            class="w-full p-4 rounded-lg bg-slate-50 border border-slate-300 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition duration-200 text-slate-800 placeholder-slate-400"
+          ></textarea>
+        </div>
+
+        <!-- Middleware Selection -->
+        <div class="bg-white/80 backdrop-blur-sm p-6 rounded-2xl shadow-lg border border-slate-200">
+          <h3 class="text-lg font-semibold text-slate-700 mb-4">Select Middleware</h3>
+          <div class="space-y-4">
+            @for (mw of middlewareOptions(); track mw.key) {
+              <label class="flex items-center p-4 rounded-lg transition-colors duration-200 cursor-pointer" [class]="middlewares()[mw.key] ? 'bg-sky-100 border-sky-300' : 'bg-slate-50 hover:bg-slate-100 border-slate-200 border'">
+                <input
+                  type="checkbox"
+                  class="sr-only"
+                  [checked]="middlewares()[mw.key]"
+                  (change)="toggleMiddleware(mw.key)"
+                />
+                <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-sky-600" [class]="middlewares()[mw.key] ? 'bg-sky-200' : 'bg-slate-200'">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" [attr.d]="mw.iconPath" /></svg>
+                </div>
+                <div class="ml-4">
+                  <p class="font-medium text-slate-800">{{ mw.name }}</p>
+                  <p class="text-sm text-slate-500">{{ mw.description }}</p>
+                </div>
+                <div class="ml-auto w-6 h-6 rounded-full border-2 flex items-center justify-center" [class]="middlewares()[mw.key] ? 'bg-sky-500 border-sky-500' : 'border-slate-300'">
+                  @if(middlewares()[mw.key]) {
+                    <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  }
+                </div>
+              </label>
+            }
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button
+          (click)="generateResponse()"
+          [disabled]="isLoading() || !prompt()"
+          class="w-full flex items-center justify-center py-4 px-6 text-lg font-semibold text-white bg-sky-600 rounded-lg shadow-md hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-sky-300 disabled:bg-slate-400 disabled:cursor-not-allowed transition-all duration-300"
+        >
+          @if (isLoading()) {
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>Generating...</span>
+          } @else {
+            <span>Generate Response</span>
+          }
+        </button>
+
+      </div>
+
+      <!-- Right Column: Outputs -->
+      <div class="flex flex-col gap-8">
+
+        <!-- AI Response -->
+        <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-200 min-h-[180px] flex flex-col">
+          <h3 class="text-lg font-semibold text-slate-700 mb-3 flex-shrink-0">Model Response</h3>
+          <div class="prose prose-slate max-w-none flex-grow overflow-y-auto">
+            @if(isLoading()) {
+              <div class="flex items-center justify-center h-full text-slate-400">
+                <p>Waiting for model response...</p>
+              </div>
+            } @else if(error()) {
+              <div class="p-4 bg-red-50 text-red-700 border border-red-200 rounded-lg">
+                <p class="font-bold">An error occurred:</p>
+                <p>{{ error() }}</p>
+              </div>
+            } @else if(response()) {
+              <p [innerHTML]="formattedResponse()"></p>
+            } @else {
+              <div class="flex items-center justify-center h-full text-slate-400">
+                <p>The generated response will appear here.</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Middleware Logs -->
+        <div class="bg-slate-800 text-slate-300 font-mono p-6 rounded-2xl shadow-lg flex flex-col h-64">
+          <h3 class="text-lg font-semibold text-slate-100 mb-3 flex-shrink-0">Middleware Logs</h3>
+          <div class="flex-grow overflow-y-auto text-sm pr-2">
+            @if(logs().length > 0) {
+              @for(log of logs(); track $index) {
+                <div class="flex items-start">
+                  <span class="text-sky-400 mr-2 flex-shrink-0">&gt;</span>
+                  <p class="flex-grow break-words whitespace-pre-wrap">{{ log }}</p>
+                </div>
+              }
+            } @else {
+              <p class="text-slate-400">Logs from enabled middleware will appear here.</p>
+            }
+          </div>
+        </div>
+        
+        <!-- Cache State -->
+        <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-200 flex flex-col h-64">
+          <h3 class="text-lg font-semibold text-slate-700 mb-3 flex-shrink-0">Cache State</h3>
+          <div class="flex-grow overflow-y-auto text-sm text-slate-600 pr-2">
+            @if(cachedItems().length > 0) {
+              @for(item of cachedItems(); track $index) {
+                <div class="p-3 mb-2 bg-slate-50 border border-slate-200 rounded-md">
+                    <p class="font-semibold text-slate-800 truncate"><strong>Key:</strong> "{{ item.key }}"</p>
+                    <p class="text-slate-500 truncate mt-1"><strong>Value:</strong> "{{ item.value }}"</p>
+                </div>
+              }
+            } @else {
+              <p class="text-slate-400">Cached items will appear here.</p>
+            }
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+</div>

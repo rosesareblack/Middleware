@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Model Middleware Playground</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom scrollbar for better aesthetics */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9; /* slate-100 */
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8; /* slate-400 */
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b; /* slate-500 */
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "rxjs": "https://aistudiocdn.com/rxjs@^7.8.2?conditions=es2015",
+    "rxjs/operators": "https://aistudiocdn.com/rxjs@^7.8.2/operators?conditions=es2015",
+    "rxjs/ajax": "https://aistudiocdn.com/rxjs@^7.8.2/ajax?conditions=es2015",
+    "rxjs/webSocket": "https://aistudiocdn.com/rxjs@^7.8.2/webSocket?conditions=es2015",
+    "rxjs/testing": "https://aistudiocdn.com/rxjs@^7.8.2/testing?conditions=es2015",
+    "rxjs/fetch": "https://aistudiocdn.com/rxjs@^7.8.2/fetch?conditions=es2015",
+    "@angular/compiler": "https://next.esm.sh/@angular/compiler@^20.3.7?external=rxjs",
+    "@angular/platform-browser": "https://next.esm.sh/@angular/platform-browser@^20.3.7?external=rxjs",
+    "react": "https://next.esm.sh/react@^19.2.0?external=rxjs",
+    "react/jsx-runtime": "https://next.esm.sh/react@^19.2.0/jsx-runtime?external=rxjs",
+    "react-dom": "https://next.esm.sh/react-dom@^19.2.0?external=rxjs",
+    "@angular/common/http": "https://next.esm.sh/@angular/common@^20.3.7/http?external=rxjs",
+    "@google/genai": "https://next.esm.sh/@google/genai@^1.27.0?external=rxjs",
+    "tailwindcss": "https://next.esm.sh/tailwindcss@^4.1.16?external=rxjs",
+    "sonner": "https://next.esm.sh/sonner@^2.0.7?external=rxjs",
+    "zod": "https://next.esm.sh/zod@^4.1.12?external=rxjs",
+    "dotenv": "https://next.esm.sh/dotenv@^17.2.3?external=rxjs",
+    "@angular/core": "https://next.esm.sh/@angular/core@^20.3.7?external=rxjs",
+    "ai": "https://next.esm.sh/ai@^5.0.78?external=rxjs",
+    "ai/react": "https://next.esm.sh/ai@^5.0.78/react?external=rxjs",
+    "next": "https://next.esm.sh/next@^16.0.0?external=rxjs",
+    "next/link": "https://next.esm.sh/next@^16.0.0/link?external=rxjs",
+    "next/navigation": "https://next.esm.sh/next@^16.0.0/navigation?external=rxjs",
+    "framer-motion": "https://next.esm.sh/framer-motion@^12.23.24?external=rxjs",
+    "react-markdown": "https://next.esm.sh/react-markdown@^10.1.0?external=rxjs",
+    "@vercel/blob": "https://next.esm.sh/@vercel/blob@^2.0.0?external=rxjs",
+    "remark-gfm": "https://next.esm.sh/remark-gfm@^4.0.1?external=rxjs",
+    "postgres": "https://next.esm.sh/postgres@^3.4.7?external=rxjs",
+    "pdf-parse": "https://next.esm.sh/pdf-parse@^2.4.5?external=rxjs",
+    "swr": "https://next.esm.sh/swr@^2.3.6?external=rxjs",
+    "usehooks-ts": "https://next.esm.sh/usehooks-ts@^3.1.1?external=rxjs",
+    "classnames": "https://next.esm.sh/classnames@^2.5.1?external=rxjs",
+    "next-auth": "https://next.esm.sh/next-auth@^4.24.11?external=rxjs",
+    "next-auth/providers/credentials": "https://next.esm.sh/next-auth@^4.24.11/providers/credentials?external=rxjs",
+    "@langchain/textsplitters": "https://next.esm.sh/@langchain/textsplitters@^1.0.0?external=rxjs",
+    "drizzle-kit": "https://next.esm.sh/drizzle-kit@^0.31.5?external=rxjs",
+    "@ai-sdk/openai": "https://next.esm.sh/@ai-sdk/openai@^2.0.53?external=rxjs",
+    "drizzle-orm": "https://next.esm.sh/drizzle-orm@^0.44.7?external=rxjs",
+    "drizzle-orm/pg-core": "https://next.esm.sh/drizzle-orm@^0.44.7/pg-core?external=rxjs",
+    "drizzle-orm/postgres-js": "https://next.esm.sh/drizzle-orm@^0.44.7/postgres-js?external=rxjs",
+    "drizzle-orm/postgres-js/migrator": "https://next.esm.sh/drizzle-orm@^0.44.7/postgres-js/migrator?external=rxjs",
+    "bcrypt-ts": "https://next.esm.sh/bcrypt-ts@^7.1.0?external=rxjs"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <app-root></app-root>
+</body>
+</html>
